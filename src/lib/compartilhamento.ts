@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core'
 import { CapacitorShareTarget } from '@capgo/capacitor-share-target'
 
-// Não usar URLSearchParams: ele troca "+" por espaço e corta a URL no primeiro "&"
+// URLSearchParams trocaria "+" por espaço e cortaria a URL no primeiro "&"
 export function lerLinkDoHash(hash: string): string | null {
   const bruto = hash.match(/^#link=(.+)$/s)?.[1]
   if (!bruto) return null
@@ -12,7 +12,7 @@ export function lerLinkDoHash(hash: string): string | null {
   }
 }
 
-/** Chama `receber` com o texto compartilhado. Retorna a função de limpeza. */
+/** Retorna a função de limpeza. */
 export function ouvirCompartilhamento(receber: (texto: string) => void): () => void {
   if (Capacitor.isNativePlatform()) {
     const ouvinte = CapacitorShareTarget.addListener('shareReceived', (e) => {

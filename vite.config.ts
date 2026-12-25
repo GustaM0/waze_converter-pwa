@@ -11,13 +11,13 @@ export default defineConfig(({ mode }) => ({
         registerType: 'autoUpdate',
         injectRegister: 'script',
         manifest: {
-          name: 'Maps para Waze',
-          short_name: 'Maps→Waze',
+          name: 'Gumapper',
+          short_name: 'Gumapper',
           lang: 'pt-BR',
           start_url: '/',
           display: 'standalone',
-          background_color: '#ffffff',
-          theme_color: '#0b57d0',
+          background_color: '#f2f2f7',
+          theme_color: '#f2f2f7',
           icons: [
             { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

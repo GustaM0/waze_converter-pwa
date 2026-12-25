@@ -50,7 +50,7 @@ export function converterUrl(url: URL): Destino | null {
 
   const s = decodificar(url.href)
 
-  // !3d/!4d é o pino. O trecho "@lat,lng" é só o centro da tela: não usar.
+  // !3d/!4d é o pino. O trecho "@lat,lng" é só o centro da tela.
   const pino = [...s.matchAll(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/g)].at(-1)
   if (pino) return wazePorCoordenada(pino[1], pino[2])
 

@@ -47,10 +47,10 @@ async function expandir(curto: URL): Promise<Destino | null> {
   const porPino = pino && aConferir(pino[1], pino[2])
   if (porPino) return porPino
 
-  // Usar o endereço exatamente como veio na página, sem remontar o parâmetro pb=
+  // O endereço vai como veio na página: o formato do parâmetro pb= não é documentado
   const consulta = pagina.corpo.match(/href="(\/maps\/preview\/place\?[^"]+)"/)?.[1]
   if (consulta) {
-    // Se esta consulta falhar, ainda dá para seguir com o nome do lugar
+    // Se a consulta falhar, segue com o nome do lugar
     const lugar = await baixar(`https://www.google.com${consulta}`).catch(() => null)
     const c = lugar?.corpo.match(/\[null,null,(-?\d+\.\d+),(-?\d+\.\d+)\]/)
     const porConsulta = c && aConferir(c[1], c[2])
