@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+body { margin: 0; }
+main { max-width: 30rem; margin: auto; padding: calc(env(safe-area-inset-top) + 1.5rem) 1rem calc(env(safe-area-inset-bottom) + 1.5rem); }
+form { display: grid; gap: .75rem; }
+textarea { font: inherit; padding: .75rem; }
+button { font: inherit; font-weight: 600; min-height: 3rem; width: 100%; }
